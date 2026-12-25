@@ -22,6 +22,6 @@ def count_evens(nums):
     """Return how many numbers in the list are even."""
     count = 0
     for n in nums:
-        if n % 2 == 1:
+        if n % 2 == 0:
             count += 1
     return count
