@@ -4,7 +4,7 @@ on: push
 
 jobs:
   say-Hello:
-    runs-on: ubuntu_latest
+    runs-on: ubuntu-latest
     steps:
     - name: Print a Greeting
       run: echo "Hello from Github Actions"
