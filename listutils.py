@@ -15,3 +15,13 @@ def find_max(nums):
         if n > largest:
             largest = n
     return largest
+
+
+
+def count_evens(nums):
+    """Return how many numbers in the list are even."""
+    count = 0
+    for n in nums:
+        if n % 2 == 0:
+            count += 1
+    return count
