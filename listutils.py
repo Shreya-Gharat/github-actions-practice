@@ -12,8 +12,7 @@ def find_max(nums):
         raise ValueError("find_max() needs a non-empty list")
     largest = nums[0]
     for n in nums[1:]:
-        if n > largest:
-            largest = n
+        largest = max(largest, n)
     return largest
 
 
