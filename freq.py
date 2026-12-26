@@ -1,4 +1,3 @@
-import os
 
 
 def count_frequencies(items):
@@ -14,7 +13,7 @@ def find_duplicates(items):
     seen = set()
     duplicates = set()
     for item in items:
-        if item in seen:
+        if item not in seen:
             duplicates.add(item)
         seen.add(item)
     return sorted(duplicates)
