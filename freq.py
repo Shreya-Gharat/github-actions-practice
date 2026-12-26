@@ -13,7 +13,7 @@ def find_duplicates(items):
     seen = set()
     duplicates = set()
     for item in items:
-        if item not in seen:
+        if item in seen:
             duplicates.add(item)
         seen.add(item)
     return sorted(duplicates)
