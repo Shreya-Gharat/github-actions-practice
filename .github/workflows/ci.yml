@@ -43,4 +43,18 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run the tests
-        run: pytest -v
+        run: pytest -v --junitxml=test-results-${{ matrix.python-version }}.xml
+
+      - name: Save the test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.python-version }}
+          path: test-results-${{ matrix.python-version }}.xml
+  report:
+    needs: [lint, test]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Announce success
+        run: echo "All checks passed on main. Commit ${{ github.sha }}"
